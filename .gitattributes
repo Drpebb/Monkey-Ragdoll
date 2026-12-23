@@ -1,0 +1,2 @@
+# Keep every byte as it is, or the built DLL changes.
+* -text

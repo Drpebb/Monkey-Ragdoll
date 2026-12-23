@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>MonkeyRagdoll</AssemblyName>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <!-- Without this a git clone writes its commit id into the DLL and the hash no longer matches. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GameDir Condition="'$(GameDir)' == ''">B:\STEAM\steamapps\common\Gorilla Tag</GameDir>
+    <Managed>$(GameDir)\Gorilla Tag_Data\Managed</Managed>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0414;CS0067;MSB3277;MSB3243;CS0618;CS1701;CS1702</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The game's own code as it was decompiled for reading: never compiled into the mod. -->
+    <Compile Remove="decomp\**;work\**;uitest\**;out\**;flip\**" />
+    <EmbeddedResource Include="Assets\*.bin" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <!-- Everything the game ships, minus the .NET base libraries (the SDK brings its own). -->
+    <GameDll Include="$(Managed)\*.dll" Exclude="$(Managed)\System*.dll;$(Managed)\mscorlib.dll;$(Managed)\netstandard.dll;$(Managed)\Mono.*.dll;$(Managed)\Microsoft.*.dll" />
+    <Reference Include="@(GameDll)"><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
